@@ -1,0 +1,17 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+dist/
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# Local secrets
+.env
+.env.*
+!.env.example

@@ -1,0 +1,20 @@
+[project]
+name = "chat-models"
+version = "0.1.0"
+description = "Class 02: chat models, prompt templates and streaming with LangChain"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi[standard]>=0.169.1",
+    "langchain-core>=1.9.7",
+    "langchain-openai>=1.8.11",
+    "openai>=3.76.1",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+]
+
+[tool.fastapi]
+entrypoint = "chat_models.main:app"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"

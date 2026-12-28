@@ -1,0 +1,39 @@
+[project]
+name = "python-ai-cohort"
+version = "0.1.0"
+description = "Generative AI class code in Python"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["llm-fundamentals", "chat-models"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["llm-fundamentals", "chat-models"]
+
+[tool.uv.sources]
+llm-fundamentals = { workspace = true }
+chat-models = { workspace = true }
+
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib"
+testpaths = ["llm-fundamentals/tests", "chat-models/tests"]
+
+[tool.ruff]
+src = ["llm-fundamentals/src", "chat-models/src"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "UP", "B", "D", "ASYNC", "FAST"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/*" = ["D"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
